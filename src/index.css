@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lila: #d2d3ff;
+  --color-morado: #594070;
+  --color-borde: #85789f;
+  --color-nube: #f7f5ff;
+  --font-serif: "Playfair Display", Georgia, serif;
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--color-lila); color: var(--color-morado); font-family: var(--font-serif); font-size: 18px; }
+
+.tarjeta { background: var(--color-nube); border-radius: 2rem; padding: 2.25rem 1.25rem; box-shadow: 0 18px 50px -24px rgb(89 64 112 / 0.45); }
+.titulo { font-size: clamp(2rem, 8vw, 3rem); font-weight: 700; text-align: center; line-height: 1.15; margin: 0 0 1.5rem; }
+.boton { display: inline-flex; justify-content: center; align-items: center; min-height: 52px; padding: 0.75rem 1.75rem; border-radius: 1rem; background: var(--color-morado); color: var(--color-nube); font-weight: 700; cursor: pointer; border: 2px solid var(--color-morado); text-decoration: none; }
+.boton.claro { background: transparent; color: var(--color-morado); }
+.boton:disabled { opacity: 0.55; cursor: not-allowed; }
+.campo { width: 100%; box-sizing: border-box; min-height: 52px; border-radius: 1rem; border: 1px solid var(--color-borde); background: var(--color-lila); padding: 0.75rem 1rem; font: inherit; color: var(--color-morado); }
+.boton:focus-visible, .campo:focus-visible { outline: 3px solid var(--color-borde); outline-offset: 2px; }
