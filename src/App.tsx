@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import AdmitOneTicket, { TICKET_LAYOUT, TICKET_TEXTURE } from "@/components/ui/admit-one-ticket";
 import Confetti from "@/components/ui/confetti";
-import { API_URL, EVENTO, FOTOS, MAX_PERSONAS } from "./config";
+import Carrusel from "@/components/ui/carrusel";
+import Margaritas from "@/components/ui/margaritas";
+import { API_URL, EVENTO, FOTOS, FOTO_90, MAX_PERSONAS } from "./config";
 
 const mapaTexto = encodeURIComponent(`${EVENTO.lugar}, ${EVENTO.direccion}`);
 const mapaBusqueda = encodeURIComponent(EVENTO.direccion);
@@ -179,13 +181,18 @@ export default function App() {
   return (
     <>
       <Confetti autoPlay={!calmado} loop zIndex={40} />
-      <main className="mx-auto grid max-w-3xl grid-cols-[minmax(0,1fr)] gap-7 px-4 py-8">
+      <div className="relative overflow-x-clip">
+      <Margaritas />
+      <main className="relative z-10 mx-auto grid max-w-3xl grid-cols-[minmax(0,1fr)] gap-7 px-4 py-8">
         <header className="rounded-[2rem] border-8 border-borde p-1.5">
           <div className="rounded-[1.4rem] border-4 border-borde/50 px-3 py-10 text-center">
-            <p className="m-0 text-xl italic">Una vida para celebrar</p>
+            <p className="m-0 mb-4 text-xl italic">Una vida para celebrar</p>
             <h1 className="m-0">
-              <span className="flex items-center justify-center gap-4 text-[clamp(6rem,30vw,10rem)] leading-none font-normal">
-                <i aria-hidden="true" className="h-px w-12 bg-morado sm:w-40" />90<i aria-hidden="true" className="h-px w-12 bg-morado sm:w-40" />
+              <span className="foto-90 mx-auto block aspect-[5/4] w-[min(80%,22rem)] overflow-hidden">
+                <img src={FOTO_90} alt="Antonia Romo rodeada de ramos de flores" className="h-full w-full scale-[2.1] object-cover [transform-origin:54%_27%] object-[54%_27%]" />
+              </span>
+              <span className="relative -mt-[clamp(4.5rem,20vw,7rem)] flex items-center justify-center gap-4 text-[clamp(6rem,30vw,10rem)] leading-none font-normal">
+                <i aria-hidden="true" className="h-px w-8 bg-morado sm:w-32" /><span className="numero-90">90</span><i aria-hidden="true" className="h-px w-8 bg-morado sm:w-32" />
               </span>
               <span className="block text-[clamp(1.8rem,7vw,3rem)] font-normal">años de historias</span>
               <span className="mt-4 block text-[clamp(2.2rem,10vw,4.5rem)] font-normal uppercase">Antonia Romo</span>
@@ -194,6 +201,13 @@ export default function App() {
             <a className="boton" href="#confirmar">Confirmar asistencia</a>
           </div>
         </header>
+
+        {FOTOS.length > 0 && (
+          <section className="tarjeta">
+            <h2 className="titulo">Nuestros recuerdos</h2>
+            <Carrusel fotos={FOTOS} calmado={calmado} />
+          </section>
+        )}
 
         <Boleto />
 
@@ -215,21 +229,6 @@ export default function App() {
           </div>
         </section>
 
-        {FOTOS.length > 0 && (
-          <section className="tarjeta">
-            <h2 className="titulo">90 años de historias</h2>
-            <ol className="m-0 grid list-none gap-8 border-l-2 border-borde pl-5">
-              {FOTOS.map((f) => (
-                <li key={f.archivo}>
-                  <p className="m-0 text-2xl font-bold">{f.anio}</p>
-                  <img src={`fotos/${f.archivo}`} alt={f.texto} loading="lazy" className="my-2 w-full rounded-2xl" />
-                  <p className="m-0">{f.texto}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
-        )}
-
         <section className="tarjeta text-center">
           <h2 className="titulo">Ubicación</h2>
           <p>{EVENTO.lugar}<br />{EVENTO.direccion}</p>
@@ -241,6 +240,7 @@ export default function App() {
         <Muro />
         <footer className="py-4 text-center font-bold italic">¡Celebra con nosotros!</footer>
       </main>
+      </div>
     </>
   );
 }

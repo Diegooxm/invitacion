@@ -9,5 +9,12 @@ export const EVENTO = {
 
 export const MAX_PERSONAS = 6;
 
-// Cuando haya fotos: ponlas en public/fotos/ y agrégalas aquí. Con la lista vacía la sección no aparece.
-export const FOTOS: Array<{ archivo: string; anio: string; texto: string }> = [];
+// Fotos del carrusel: archivos en public/fotos/. "anio" es opcional; "texto" sirve de pie y de texto alternativo.
+export const FOTOS: Array<{ archivo: string; texto: string; anio?: string }> = [
+  { archivo: "carrusel-1.jpg", texto: "Antonia junto al árbol de Navidad" },
+  { archivo: "carrusel-2.jpg", texto: "Toda la familia reunida" },
+  { archivo: "carrusel-3.jpg", texto: "Antonia con sus hijas y nietas" },
+];
+
+// Foto detrás del "90" (archivo en public/fotos/).
+export const FOTO_90 = "fotos/foto90.jpg";
