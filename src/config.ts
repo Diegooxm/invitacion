@@ -14,6 +14,16 @@ export const FOTOS: Array<{ archivo: string; texto: string; anio?: string }> = [
   { archivo: "carrusel-1.jpg", texto: "Antonia junto al árbol de Navidad" },
   { archivo: "carrusel-2.jpg", texto: "Toda la familia reunida" },
   { archivo: "carrusel-3.jpg", texto: "Antonia con sus hijas y nietas" },
+  { archivo: "carrusel-4.jpg", texto: "Recuerdo de Antonia" },
+  { archivo: "carrusel-5.jpg", texto: "Recuerdo de Antonia" },
+  { archivo: "carrusel-6.jpg", texto: "Recuerdo de Antonia" },
+  { archivo: "carrusel-7.jpg", texto: "Recuerdo de Antonia" },
+  { archivo: "carrusel-8.jpg", texto: "Recuerdo de Antonia" },
+  { archivo: "carrusel-9.jpg", texto: "Recuerdo de Antonia" },
+  { archivo: "carrusel-10.jpg", texto: "Recuerdo de Antonia" },
+  { archivo: "carrusel-11.jpg", texto: "Recuerdo de Antonia" },
+  { archivo: "carrusel-12.jpg", texto: "Recuerdo de Antonia" },
+  { archivo: "carrusel-13.jpg", texto: "Recuerdo de Antonia" },
 ];
 
 // Foto detrás del "90" (archivo en public/fotos/).
