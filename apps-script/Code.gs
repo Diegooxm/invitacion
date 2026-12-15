@@ -1,7 +1,7 @@
 // Pega este código en Extensiones > Apps Script de la hoja de cálculo.
 // 1) Ejecuta configurar() una vez.  2) Implementar > Aplicación web (ejecutar como: yo, acceso: cualquier persona).
 const MAX_PERSONAS = 6;
-const TOPE_TOTAL = 120;
+const TOPE_TOTAL = 130;
 const MAX_ENVIOS_POR_MINUTO = 20;
 const MAX_MENSAJES = 300;
 
