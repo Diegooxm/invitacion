@@ -22,7 +22,6 @@ export const FOTOS: Array<{ archivo: string; texto: string; anio?: string }> = [
   { archivo: "carrusel-9.jpg", texto: "Recuerdo de Antonia" },
   { archivo: "carrusel-10.jpg", texto: "Recuerdo de Antonia" },
   { archivo: "carrusel-11.jpg", texto: "Recuerdo de Antonia" },
-  { archivo: "carrusel-12.jpg", texto: "Recuerdo de Antonia" },
   { archivo: "carrusel-13.jpg", texto: "Recuerdo de Antonia" },
 ];
 
