@@ -215,7 +215,7 @@ export default function App() {
           <h2 className="titulo">Nos vemos pronto...</h2>
           <Cuenta />
           <dl className="mt-6 grid gap-3 text-center sm:grid-cols-3">
-            {[["Fecha", "Domingo 10 de enero de 2027", ""], ["Horario", "14:30 hrs", "Inicio de la recepción"], ["Lugar", "Salón Caribe Lux", "Vestimenta formal"]].map(([t, v, n]) => (
+            {[["Fecha", "Domingo 10 de enero de 2027", ""], ["Horario", "14:30 hrs", "Inicio de la recepción"], ["Lugar", "Salón Caribe Lux", ""]].map(([t, v, n]) => (
               <div key={t} className="rounded-2xl bg-lila p-4">
                 <dt className="text-sm font-bold tracking-widest uppercase">{t}</dt>
                 <dd className="m-0 mt-2 text-xl font-bold">{v}</dd>
